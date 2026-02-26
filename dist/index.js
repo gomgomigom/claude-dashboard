@@ -2049,7 +2049,7 @@ async function getGeminiSettings() {
     const json = JSON.parse(raw);
     const data = {
       cloudaicompanionProject: json?.cloudaicompanionProject,
-      selectedModel: json?.selectedModel || json?.model,
+      selectedModel: json?.selectedModel || (typeof json?.model === "string" ? json.model : json?.model?.name),
       auth: json?.auth
     };
     cachedSettings = { data, mtime: fileStat.mtimeMs };
